@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>ArtStudio</title>
+      <style>
+    body {
+      background-color: rgb(47, 109, 150);
+      background: linear-gradient(190deg, rgb(112, 160, 192) 30%, rgb(47, 109, 150) 70%);
+      margin: 0;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 400%;
+      text-align: center;
+      font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+      white-space: nowrap;
+      color: rgb(47, 109, 150);
+    }
+
+    .name {
+      color: rgb(255, 255, 255);
+    }
+
+    button {
+            display: block;
+            margin: 20px auto;
+            font-size: 24px;
+            color: white;
+            background-color: rgb(47, 109, 150);
+            padding: 16px 30px;
+            border: 3px solid black;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 5px 5px 0 black;
+            transition: 0.15s;
+        }
+
+        button:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 black;
+        }
+  .support-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 320px;
+            font-family: "Nunito", sans-serif;
+            z-index: 9999;
+        }
+
+        .support-hdr {
+            background:rgb(47, 109, 150);
+            color: white;
+            padding: 16px 20px;
+            border: 3px solid black;
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .support-wndw {
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(15px) scale(0.96);
+            transform-origin: bottom right;
+            transition: height 0.3s ease, opacity 0.25s ease, transform 0.3s ease;
+            background: #ffffff;
+            border: 0 solid black;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 4px 4px 0 black;
+            box-sizing: border-box;
+        }
+
+        .support-wndw.open {
+            height: 380px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            border: 3px solid black;
+        }
+
+        .faq-box {
+            padding: 18px;
+            height: 100%;
+            overflow-y: auto;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .faq-item {
+            background: white;
+            border: 2px solid black;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            box-shadow: 2px 2px 0 black;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .faq-item summary {
+            padding: 12px;
+            color: #493b30;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            float: right;
+            color:rgb(47, 109, 150);
+            font-size: 20px;
+        }
+
+        .faq-item[open] summary::after {
+            content: '-';
+        }
+
+        .faq-item p {
+            padding: 0 12px 12px;
+            margin: 0;
+            color: #493b30;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+    </style>
+    <script>
+function toggle() { 
+    const window = document.getElementById('support-wndw');
+    const icon   = document.getElementById('support-icon');
+
+    window.classList.toggle('open');
+    icon.textContent = window.classList.contains('open') ? 'x' : '+';
+}
+    </script>
+</head>
+<body>
+  <div style="text-align: center;">
+    <h1 style="display: inline-block;">Welcome to </h1>
+    <h1 style="display: inline-block;" class="name">Art Studio!</h1>
+  </div>
+  <button onclick="window.location.href='gallery.html'">Get Started</button>
+  <img style="display: block; margin: 20px auto; transform: translateY(-50px) rotate(15deg); width: 500px; height: auto;" src="img/arrow.png" alt="Arrow">
+  <div class="support-widget">
+        <div class="support-hdr" onclick="toggle()"><span>FAQ</span><span id="support-icon">+</span></div>
+        <div class="support-wndw" id="support-wndw">
+            <div class="faq-box">
+                <details class="faq-item">
+                    <summary>What is Art Studio?</summary>
+                    <p>Art Studio is a platform for creating and sharing digital art.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>can i learn something from Art Studio?</summary>
+                    <p>Yes, Art Studio offers various resources and tutorials to help you improve your digital art skills.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>where do i start drawing?</summary>
+                    <p>you can start by pressing the "Get Started" button and selecting new project
+                      .</p>
+                </details>
+          
+            </div>
+        </div>
+    </div>
+</body>
+</html>
