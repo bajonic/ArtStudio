@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <style>
+    body {
+      background-color: rgb(47, 109, 150);
+      background: linear-gradient(190deg, rgb(112, 160, 192) 30%, rgb(47, 109, 150) 70%);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 400%;
+      text-align: center;
+      font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+      white-space: nowrap;
+      color: rgb(47, 109, 150);
+    }
+
+    .name {
+      color: rgb(255, 255, 255);
+    }
+
+    button {
+            display: block;
+            margin: 20px auto;
+            font-size: 24px;
+            color: white;
+            background-color: rgb(47, 109, 150);
+            padding: 16px 30px;
+            border: 3px solid black;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 5px 5px 0 black;
+            transition: 0.15s;
+        }
+
+        button:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 black;
+        }
+  .support-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 320px;
+            font-family: "Nunito", sans-serif;
+            z-index: 9999;
+        }
+
+        .support-hdr {
+            background:rgb(47, 109, 150);
+            color: white;
+            padding: 16px 20px;
+            border: 3px solid black;
+            border-radius: 12px;
+            box-shadow: 4px 4px 0 black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .support-wndw {
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(15px) scale(0.96);
+            transform-origin: bottom right;
+            transition: height 0.3s ease, opacity 0.25s ease, transform 0.3s ease;
+            background: #ffffff;
+            border: 0 solid black;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 4px 4px 0 black;
+            box-sizing: border-box;
+        }
+
+        .support-wndw.open {
+            height: 380px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            border: 3px solid black;
+        }
+
+        .faq-box {
+            padding: 18px;
+            height: 100%;
+            overflow-y: auto;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .faq-item {
+            background: white;
+            border: 2px solid black;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            box-shadow: 2px 2px 0 black;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .faq-item summary {
+            padding: 12px;
+            color: #493b30;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            float: right;
+            color:rgb(47, 109, 150);
+            font-size: 20px;
+        }
+
+        .faq-item[open] summary::after {
+            content: '-';
+        }
+
+        .faq-item p {
+            padding: 0 12px 12px;
+            margin: 0;
+            color: #493b30;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+.toolbar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: lightblue;
+        }
+
+        canvas {
+            display: block;
+            background: white;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        input {
+            cursor: pointer;
+        }
+    </style>
+    
+
+    <title>ArtStudio</title>
+</head>
+<body>
+ <div style="text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5); text-align: center;">
+    <h1 style="display: inline-block;">Welcome to the </h1>
+    <h1 style="display: inline-block;" class="name"> Painting Plaza!</h1>  
+</div>
+<div class="toolbar">
+        <h3>Paintbrush</h3>
+
+        <input type="color" id="color" value="#000000">
+
+        <label>Brush size</label>
+        <input type="range" id="size" min="1" max="50" value="5">
+        
+        <button onclick="eraser()">Eraser</button>
+        <button onclick="clearCanvas()">Clear</button>
+
+        <button onclick="downloadCanvas()">Download PNG</button>
+        <button onclick="window.location.href='index.html'">go back</button>
+    </div>
+    <canvas id="canvas"></canvas>
+    <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight - 70;
+
+        let drawing = false;
+        let currentColor = "#000000";
+
+        function downloadCanvas() {
+            const link = document.createElement("a");
+            link.download = "my-drawing.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }
+
+
+        canvas.addEventListener("pointerdown", (e) => {
+            drawing = true;
+            ctx.beginPath();
+            ctx.moveTo(e.offsetX, e.offsetY);
+        });
+
+        canvas.addEventListener("pointerup", () => {
+            drawing = false;
+            ctx.beginPath();
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+            if (!drawing) return;
+
+            ctx.lineWidth = document.getElementById("size").value;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = currentColor;
+
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(e.offsetX, e.offsetY);
+        });
+
+        document.getElementById("color").addEventListener("input", (e) => {
+            currentColor = e.target.value;
+        });
+
+        function eraser() {
+            currentColor = "#ffffff";
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+</body>
+</html>
