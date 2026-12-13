@@ -1,5 +1,7 @@
 # ArtStudio
 Paint pictures and export them as PNG!
+<img width="1744" height="895" alt="image" src="https://github.com/user-attachments/assets/28cea294-5cd5-4ca3-86c3-3dc85a99fa4a" />
+
 ## Demo
 You can test this at: coming soon
 ## Inspirations
